@@ -2,7 +2,7 @@ import cvUrl from "../assets/cv.pdf";
 
 export const cv = {
   url: cvUrl,
-  downloadName: "MilesBaileyBraendgaardCV.pdf",
+  downloadName: "CV-MilesBaileyBraendgaard.pdf",
 } as const;
 
 export const socialLinks = {
