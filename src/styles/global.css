@@ -1,0 +1,64 @@
+/* Loaded after Bootstrap and animate.css, so these rules win on equal specificity. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto Mono", monospace;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.app {
+  text-align: center;
+}
+
+/* Full-width coloured band used for section headers and feature sections. */
+.band {
+  width: 100vw;
+  background: var(--band-color);
+  box-shadow: 1px 7px 15px 7px rgba(0, 0, 0, 0.3);
+}
+
+.band--bio {
+  --band-color: #1c77c3;
+}
+
+.band--about {
+  --band-color: #48276d;
+}
+
+.band--experience {
+  --band-color: #2c365e;
+}
+
+.band--education {
+  --band-color: #484d6d;
+}
+
+.band--contact {
+  --band-color: #124d7d;
+  box-shadow: 1px 7px 20px 10px rgba(0, 0, 0, 0.4);
+}
+
+.full-width {
+  width: 100vw;
+}
+
+/* Square, shadowed call-to-action button (the "RESUME" buttons). */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  height: 63px;
+  border-radius: 0;
+  box-shadow: 1px 2px 10px 2px rgba(0, 0, 0, 0.3);
+}

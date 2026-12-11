@@ -1,0 +1,164 @@
+.hero__page {
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --hero-top and --hero-progress (0 to 1) are set from Hero.tsx on scroll. */
+.hero__sticky {
+  position: fixed;
+  left: 50vw;
+  top: var(--hero-top, 50vh);
+  opacity: calc(1 - var(--hero-progress, 0));
+  transform: translate(0, calc(var(--hero-progress, 0) * -100px)) translate(-50%, -50%);
+}
+
+.hero__frame {
+  width: 100vw;
+  height: 90vh;
+  margin-top: 17vh;
+}
+
+.hero__spacer {
+  height: 20vh;
+  width: 100vw;
+  background: white;
+}
+
+.hero__button {
+  border-radius: 0;
+}
+
+.lastName {
+  color: #3983fa;
+}
+
+.respTitle {
+  line-height: 0.3rem;
+  font-size: 4.4rem;
+  margin-bottom: 50px;
+}
+
+.respTitleCont {
+  margin-top: 25vh;
+}
+
+.respSubtitle {
+  font-size: 3rem;
+  line-height: 0.3rem;
+  margin-top: 0px;
+}
+
+.responsiveTitleImg {
+  position: absolute;
+  top: 14%;
+  right: 0%;
+}
+
+.respTitleButtons {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 1024px) {
+  .respTitle {
+    font-size: 4rem;
+  }
+
+  .respSubtitle {
+    font-size: 3rem;
+  }
+
+  .responsiveTitleImg {
+    right: 0%;
+    width: 300px;
+  }
+}
+
+@media (max-width: 935px) {
+  .respTitle {
+    font-size: 3.2rem;
+  }
+
+  .respSubtitle {
+    font-size: 2.5rem;
+  }
+
+  .responsiveTitleImg {
+    right: 0;
+    width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .respTitle {
+    font-size: 3.5rem;
+    line-height: 3rem;
+    margin-bottom: 0px;
+    text-align: center;
+  }
+
+  .respSubtitle {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin-top: 0px;
+    text-align: center;
+  }
+
+  .respTitleCont {
+    width: 75%;
+    margin-top: 10vh;
+  }
+
+  .responsiveTitleImg {
+    margin: auto;
+    width: 230px;
+    position: static;
+  }
+
+  .respTitleButtons {
+    font-size: 1.2rem;
+    margin: auto;
+    margin-bottom: 10px;
+  }
+
+  .respTitleButtonsCont {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .respTitle {
+    font-size: 3rem;
+    line-height: 3rem;
+    margin-bottom: 0px;
+    text-align: center;
+  }
+
+  .respSubtitle {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin-top: 0px;
+    text-align: center;
+  }
+
+  .respTitleCont {
+    margin-top: 3vh;
+    width: 80vw;
+  }
+
+  .responsiveTitleImg {
+    margin-left: 3rem;
+    width: 230px;
+  }
+
+  .respTitleButtons {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .lastName {
+    font-size: 2.8rem;
+  }
+}
