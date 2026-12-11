@@ -2,8 +2,8 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import App from "./App";
-import { education, experience } from "./content/experience";
 import { cv, socialLinks } from "./content/links";
+import { skillGroups, stops, timeline } from "./content/site";
 
 beforeAll(() => {
   // jsdom has no IntersectionObserver; nothing is ever "in view" in these tests.
@@ -24,21 +24,35 @@ describe("App", () => {
     expect(headings[0]).toHaveTextContent("Miles Bailey-Braendgaard");
   });
 
-  it("offers the CV as a named download from all three buttons", () => {
+  it("offers the CV as a named download from the hero and the intro", () => {
     render(<App />);
-    const links = screen.getAllByRole("link", { name: /resume/i });
-    expect(links).toHaveLength(3);
+    const links = screen.getAllByRole("link", { name: /resume|cv/i });
+    expect(links).toHaveLength(2);
     for (const link of links) {
       expect(link).toHaveAttribute("href", cv.url);
       expect(link).toHaveAttribute("download", cv.downloadName);
     }
   });
 
-  it("lists every experience and education entry", () => {
+  it("lists every stop, timeline entry and skill group", () => {
     render(<App />);
-    for (const entry of [...experience, ...education]) {
-      expect(screen.getAllByRole("link", { name: entry.organisation }).length).toBeGreaterThan(0);
+    const titles = [
+      ...stops.map((stop) => stop.place),
+      ...timeline.map((entry) => entry.title),
+      ...skillGroups.map((group) => group.name),
+    ];
+    for (const title of titles) {
+      expect(screen.getByRole("heading", { level: 3, name: title })).toBeInTheDocument();
     }
+  });
+
+  it("marks only the first timeline entry as current", () => {
+    expect(timeline.filter((entry) => entry.current)).toEqual([timeline[0]]);
+  });
+
+  it("describes the route map for screen readers", () => {
+    render(<App />);
+    expect(screen.getByRole("img", { name: /map of the route/i })).toBeInTheDocument();
   });
 
   it("gives hero navigation targets that exist on the page", () => {

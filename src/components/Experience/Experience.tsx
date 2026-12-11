@@ -1,57 +1,40 @@
-import { Fragment } from "react";
-
-import { education, experience, type TimelineEntry } from "../../content/experience";
-import { cv } from "../../content/links";
-import AnimateOnScroll from "../AnimateOnScroll";
+import { timeline, timelineStatus } from "../../content/site";
 import "./Experience.css";
-import TimelineItem from "./TimelineItem";
 
-interface TimelineProps {
-  entries: TimelineEntry[];
-  /** Draw a rule after the final entry as well as between entries. */
-  trailingRule?: boolean;
-}
-
-function Timeline({ entries, trailingRule = false }: TimelineProps) {
-  return (
-    <div className="container mt-5">
-      {entries.map((entry, index) => (
-        <Fragment key={entry.id}>
-          <TimelineItem entry={entry} />
-          {(trailingRule || index < entries.length - 1) && <hr />}
-        </Fragment>
-      ))}
-    </div>
-  );
-}
-
+/** "Where I've landed": experience and education as an arrivals-style board. */
 export default function Experience() {
   return (
-    <div className="mt-5">
-      <section aria-labelledby="experience-heading">
-        <div className="band band--experience mt-5 p-3 text-white">
-          <h2 id="experience-heading">Awards and Experiences</h2>
+    <section className="experience" aria-labelledby="experience-heading">
+      <div className="section">
+        <div className="experience__header">
+          <h2 id="experience-heading" className="section__title">
+            Where I've landed
+          </h2>
+          <p>experience and education, most recent first</p>
         </div>
-        <Timeline entries={experience} />
-      </section>
-
-      <section aria-labelledby="education-heading">
-        <div className="band band--education mt-5 p-3 text-white">
-          <h2 id="education-heading">Education</h2>
-        </div>
-        <Timeline entries={education} trailingRule />
-      </section>
-
-      <div className="mt-5 mb-4 w-75 mx-auto">
-        <AnimateOnScroll animation="animate__fadeInLeftBig">
-          <h4 className="my-5">
-            For more information on my experiences or education then check out my CV!
-          </h4>
-        </AnimateOnScroll>
-        <a href={cv.url} download={cv.downloadName} className="btn btn-dark btn-cta mx-auto mb-2">
-          RESUME
-        </a>
+        <ol className="experience__list">
+          {timeline.map((entry) => (
+            <li className="experience__row" key={entry.title}>
+              <p className="experience__when">{entry.when}</p>
+              <p className="experience__code">{entry.code}</p>
+              <div className="experience__body">
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+                {entry.note && <p className="experience__note hand">↳ {entry.note}</p>}
+              </div>
+              <p
+                className={
+                  entry.current
+                    ? "experience__status experience__status--current"
+                    : "experience__status"
+                }
+              >
+                ● {entry.current ? timelineStatus.current : timelineStatus.past}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+    </section>
   );
 }

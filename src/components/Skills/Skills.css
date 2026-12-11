@@ -1,42 +1,84 @@
-.skills__intro {
-  font-size: 1.3rem;
-}
-
-.skills__list {
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 26px 30px;
+  margin: 26px 0 0;
+  padding: 0;
   list-style: none;
 }
 
-.wolf-canvas {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border: solid 1px black;
-  /* A canvas is 150px tall by default; reserving that (plus the border) stops
-     the page jumping when the 3D scene finishes loading on small screens. */
-  min-height: 152px;
+.skill-card {
+  --accent: var(--blue);
+  --accent-text: var(--accent);
+
+  display: flex;
+  gap: 16px;
+  padding: 22px 24px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 6px 7px 0 var(--accent);
 }
 
-.skillsText {
-  font-size: 2rem;
+.skill-card--purple {
+  --accent: var(--purple);
 }
 
-@media (max-width: 1024px) {
-  .skillsText {
-    font-size: 1.5rem;
-  }
+.skill-card--orange {
+  --accent: var(--orange);
 }
 
-@media (max-width: 768px) {
-  .skillsText {
-    font-size: 1.2rem;
-    text-align: center;
-    margin: auto;
-  }
+.skill-card--navy {
+  --accent: var(--navy);
 }
 
-@media (max-width: 480px) {
-  .skillsText {
-    font-size: 1rem;
-  }
+.skill-card--yellow {
+  --accent: var(--yellow);
+  --accent-text: #8a6a00;
+}
+
+.skill-card--wide {
+  grid-column: 1 / -1;
+}
+
+.skill-card__hole {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.skill-card h3 {
+  margin: 0 0 14px;
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.skill-card__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-card__pills li {
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.skill-card__pills li.is-learning {
+  border-style: dashed;
 }
