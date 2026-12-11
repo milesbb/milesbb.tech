@@ -7,6 +7,7 @@ import cultureHustle from "../assets/logos/culturehustlelogo.png";
 import epicode from "../assets/logos/epicodelogo.png";
 import ju from "../assets/logos/julogo.jpeg";
 import oxford from "../assets/logos/oxfordlogo.png";
+import sitemate from "../assets/logos/sitematelogo.png";
 import skane from "../assets/logos/skaneuvhlogo.jpeg";
 import strive from "../assets/logos/strivelogo.png";
 import uniq from "../assets/logos/uniqlogo.png";
@@ -32,7 +33,6 @@ export interface TimelineEntry {
   url: string;
   /** Text shown when hovering the logo. */
   tooltip: string;
-  /** Logo images. When empty, the organisation name is shown as a text wordmark instead. */
   logos: Logo[];
   /** Extra class on the logo column, used to vertically centre it against long text. */
   logoColumnClassName?: string;
@@ -63,7 +63,16 @@ export const experience: TimelineEntry[] = [
     organisation: "Sitemate",
     url: SITEMATE_URL,
     tooltip: "Click to visit Sitemate's Website!",
-    logos: [],
+    logos: [
+      {
+        src: sitemate,
+        width: 462,
+        height: 120,
+        alt: "Sitemate logo",
+        size: "full",
+        className: "mt-5 mb-4",
+      },
+    ],
     logoColumnClassName: "auroraCont",
     body: (
       <>

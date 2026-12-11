@@ -21,7 +21,6 @@ export default function TimelineItem({ entry }: { entry: TimelineEntry }) {
             overlay={<Tooltip id={`${id}-tooltip`}>{tooltip}</Tooltip>}
           >
             <a href={url} target="_blank" rel="noopener noreferrer">
-              {logos.length === 0 && <span className="timeline__wordmark">{organisation}</span>}
               {logos.map(({ src, width, height, alt, size, className }) => (
                 <img
                   key={src}
