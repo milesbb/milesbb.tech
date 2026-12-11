@@ -1,5 +1,5 @@
 export const bio =
-  "Fullstack engineer constantly learning and developing my skills. 3 YoE with heaps of teamwork and plenty of leadership experience (incl. line managing and interviewing). Check out my RESUME for more details!";
+  "Software engineer who makes engineering teams ship faster. Currently building the platform and workflows behind a managed AI agent fleet at Sitemate, after 3 years in renewable energy fintech. Check out my RESUME for more details!";
 
 export interface AboutItem {
   emoji: string;
@@ -9,15 +9,15 @@ export interface AboutItem {
 export const aboutItems: AboutItem[] = [
   {
     emoji: "💼",
-    text: "Been working as a Software Engineer in Oxford, UK for the past 3 years at a renewable energy fintech.",
+    text: "Software Engineer at Sitemate in Melbourne, Australia, on a small team focused on engineering speed. Before that, 3 years in Oxford, UK at a renewable energy fintech.",
   },
   {
     emoji: "🛠️",
-    text: "Initially full stack and then focused into backend (both across cloud based dev-owned architecture and refactoring legacy code in statistical financial models) but can still work comfortably full-stack.",
+    text: "Initially full stack and then focused into backend (both across cloud based dev-owned architecture and refactoring legacy code in statistical financial models). These days I build the platform and workflows for AI agents, but can still work comfortably full-stack.",
   },
   {
     emoji: "💪",
-    text: "Lead a team for the last year and a half and experience line-managing and interviewing.",
+    text: "Led a multidisciplinary scrum team for a year and a half, with experience line-managing and interviewing.",
   },
   {
     emoji: "🗣️",
@@ -45,7 +45,17 @@ export const skillColumns: string[][] = [
     "PostgreSQL",
     "MongoDB",
   ],
-  ["React", "HTML", "CSS", "Redux", "ThreeJS", "ReactThreeFiber", "Git/Github", "Gitlabs", "Jira"],
+  [
+    "React",
+    "ThreeJS",
+    "ReactThreeFiber",
+    "OpenTelemetry",
+    "Claude Code",
+    "MCP",
+    "Git/Github",
+    "Gitlabs",
+    "Jira",
+  ],
 ];
 
 export const featuredProject = {
@@ -54,4 +64,4 @@ export const featuredProject = {
   imageAlt: "Animated preview of the playlist transfer website",
 } as const;
 
-export const copyrightYear = 2022;
+export const copyrightYear = new Date().getFullYear();

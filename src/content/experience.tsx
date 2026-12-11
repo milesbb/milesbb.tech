@@ -32,6 +32,7 @@ export interface TimelineEntry {
   url: string;
   /** Text shown when hovering the logo. */
   tooltip: string;
+  /** Logo images. When empty, the organisation name is shown as a text wordmark instead. */
   logos: Logo[];
   /** Extra class on the logo column, used to vertically centre it against long text. */
   logoColumnClassName?: string;
@@ -39,6 +40,7 @@ export interface TimelineEntry {
 }
 
 const AURORA_URL = "https://auroraer.com/";
+const SITEMATE_URL = "https://sitemate.com/";
 const AKTIV_URL = "https://www.aktivortopedteknik.se/";
 const UNIQ_URL = "https://www.uniq.ox.ac.uk/";
 const ARKWRIGHT_URL = "https://www.arkwright.org.uk/";
@@ -56,6 +58,38 @@ const auroraLogo: Logo = {
 
 export const experience: TimelineEntry[] = [
   {
+    id: "sitemate-software-engineer",
+    title: "Software Engineer",
+    organisation: "Sitemate",
+    url: SITEMATE_URL,
+    tooltip: "Click to visit Sitemate's Website!",
+    logos: [],
+    logoColumnClassName: "auroraCont",
+    body: (
+      <>
+        <p>Apr 2026 - Present</p>
+        <p>
+          Part of a small team whose mission is to{" "}
+          <strong>make delivery faster for the whole engineering team</strong>, from idea to
+          production, owning the platform and workflows for <strong>managed AI agents</strong>.
+        </p>
+        <p>
+          Built the <strong>infrastructure-as-code workflow for managed AI agents</strong>, now the
+          standard for agent definitions maintained by contributors across four departments.
+        </p>
+        <p>
+          <strong>Developed training on how to build agents</strong> and led enablement for a
+          company-wide agent-building week.
+        </p>
+        <p>
+          Helped roll out <strong>error-analysis agents</strong> to production alert channels and
+          built <strong>cost telemetry for the agent fleet</strong>, with spend attributed by team,
+          agent and model.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "aurora-software-engineer",
     title: "Software Engineer",
     organisation: "Aurora Energy Research",
@@ -65,25 +99,24 @@ export const experience: TimelineEntry[] = [
     logoColumnClassName: "auroraCont",
     body: (
       <>
-        <p>Mar 2025 - Present</p>
+        <p>Mar 2025 - Mar 2026</p>
         <p>
-          Mostly working day to day <strong>improving architecture and processes</strong> within
-          heavily statistical financial model code. Working to further develop collaboration between
+          Mostly worked day to day <strong>improving architecture and processes</strong> within
+          heavily statistical financial model code. Worked to further develop collaboration between
           Engineering and Modelling departments.
         </p>
         <p>
-          <strong>Currently run a multidisciplinary scrum team</strong> with modellers and software
-          engineers
+          <strong>Ran a multidisciplinary scrum team</strong> with modellers and software engineers
         </p>
         <p>
           Helped start <strong>'Continuous Improvement'</strong> guild to try and avoid stagnation,
           improve feeling of devs
           <strong>'having a say' within the team (introduced health check system</strong> a la
-          'Spotify'), and constantly <strong>examine and improve our processes</strong>
+          'Spotify'), and constantly <strong>examined and improved our processes</strong>
         </p>
         <p>
           <strong>
-            Run 1st and 2nd round interviews and line manage Junior Software Engineers
+            Ran 1st and 2nd round interviews and line managed Junior Software Engineers
           </strong>
         </p>
       </>

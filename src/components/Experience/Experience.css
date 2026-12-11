@@ -25,3 +25,13 @@
     margin-top: 20px;
   }
 }
+
+/* Stand-in for entries without a logo image. */
+.timeline__wordmark {
+  display: block;
+  margin: 3rem 0 1.5rem;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #212529;
+}
