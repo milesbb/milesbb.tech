@@ -1,26 +1,60 @@
-.bottomLI {
-  fill: #0e98e3;
-  transition: fill 0.2s ease;
+.contact {
+  padding: 68px 32px 44px;
+  background: #124d7d;
+  color: #fff;
+  text-align: center;
 }
 
-.bottomLI:hover {
-  fill: #55bef6;
+.contact h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
 }
 
-.bottomGH {
-  fill: #8f8f8f;
-  transition: fill 0.2s ease;
+.contact__aside {
+  margin: 10px 0 30px;
+  color: var(--yellow);
+  font-size: 24px;
 }
 
-.bottomGH:hover {
-  fill: #d7d5d5;
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.bottomEM {
-  fill: #fa5b2a;
-  transition: fill 0.2s ease;
+.contact__link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 4px 5px 0 var(--ink);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
-.bottomEM:hover {
-  fill: #fa8c6a;
+.contact__link:hover,
+.contact__link:focus-visible {
+  box-shadow: 2px 3px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transform: translate(2px, 2px);
+}
+
+.contact__copyright {
+  margin: 48px 0 0;
+  color: #d5e2ee;
+  font-size: 14px;
 }

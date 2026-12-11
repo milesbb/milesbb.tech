@@ -1,0 +1,171 @@
+.route-maps {
+  margin-top: 22px;
+}
+
+.route-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.route-map--mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .route-map--desktop {
+    display: none;
+  }
+
+  .route-map--mobile {
+    display: block;
+  }
+}
+
+.route-map__sea {
+  fill: #dbe8f1;
+}
+
+.route-map__land {
+  fill: #f6efe1;
+  stroke: #cdbfa6;
+  stroke-width: 1;
+}
+
+.route-map__shadow {
+  fill: var(--ink);
+}
+
+.route-map__country {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.route-map__country--visited {
+  fill: var(--yellow);
+}
+
+.route-map__country--home {
+  fill: var(--blue);
+}
+
+.route-map__line {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.route-map__plane {
+  fill: var(--orange);
+}
+
+.route-map--mobile .route-map__line {
+  stroke-width: 5.5;
+}
+
+.route-map--mobile .route-map__plane {
+  scale: 1.45;
+}
+
+.route-map--mobile .route-map__country {
+  stroke-width: 2.2;
+}
+
+.route-map__pin circle {
+  fill: #fff;
+  stroke: var(--ink);
+}
+
+.route-map__pin--current circle {
+  fill: var(--yellow);
+}
+
+.route-map__pin text {
+  fill: var(--ink);
+  font-family: "Roboto Mono", monospace;
+  font-weight: 700;
+}
+
+.route-map__label {
+  fill: var(--ink);
+  font-size: 24px;
+}
+
+.route-map--mobile .route-map__label {
+  font-size: 36px;
+}
+
+/* The generated stylesheet defines the animations paused; they run once seen. */
+.route-maps.is-playing .route-map__line,
+.route-maps.is-playing .route-map__plane {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-maps .route-map__line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .route-maps .route-map__plane {
+    animation: none;
+    offset-distance: 100%;
+  }
+}
+
+.route__stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 22px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route__stop {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.route__number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.route__number--current {
+  background: var(--yellow);
+}
+
+.route__stop h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.route__when {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.route__text {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}

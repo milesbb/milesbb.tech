@@ -14,7 +14,7 @@
 
 ## Stack
 
-React 19 · TypeScript (strict) · Vite · Bootstrap 4 · animate.css · react-three-fiber
+React 19 · TypeScript (strict) · Vite · Bootstrap 4 (hero only) · d3-geo for the generated route map
 
 ## Development
 
@@ -28,16 +28,18 @@ npm run preview    # serve the production build locally
 npm test           # unit tests (Vitest + Testing Library)
 npm run lint       # ESLint
 npm run format     # Prettier
+npm run generate:map  # rebuild the route map from Natural Earth data
 ```
 
 ## Structure
 
 ```
 src/
-  content/      Copy and data: experience, education, skills, links. Edit these to update the site.
+  content/      Copy and data: intro, stops, experience, skills, links. Edit these to update the site.
   components/   One folder per page section, each with its own CSS.
   hooks/        Scroll and viewport helpers.
   styles/       Global styles.
   assets/       Images and the CV PDF.
-public/         Files served as-is (favicons, the 3D model).
+scripts/        Route map generator (country outlines, pins and animation timing).
+public/         Files served as-is (favicons).
 ```

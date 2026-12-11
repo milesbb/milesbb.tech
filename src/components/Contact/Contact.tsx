@@ -1,27 +1,31 @@
-import { copyrightYear } from "../../content/about";
-import AnimateOnScroll from "../AnimateOnScroll";
-import { CopyrightIcon } from "../icons";
-import SocialLinks from "../SocialLinks";
+import { socialLinks } from "../../content/links";
+import { copyrightYear } from "../../content/site";
+import ExternalLink from "../ExternalLink";
+import { EnvelopeIcon, GitHubIcon, LinkedInIcon } from "../icons";
 import "./Contact.css";
+
+const links = [
+  { href: socialLinks.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+  { href: socialLinks.github, label: "GitHub", Icon: GitHubIcon },
+  { href: socialLinks.email, label: "Email", Icon: EnvelopeIcon },
+];
 
 export default function Contact() {
   return (
-    <footer className="band band--contact py-5 mt-5">
-      <AnimateOnScroll initiallyVisible delay={800} animation="animate__wobble">
-        <h2 id="contact" className="text-white">
-          GET IN TOUCH
-        </h2>
-      </AnimateOnScroll>
-      <div className="d-flex flex-column">
-        <div className="d-flex w-100 mt-5">
-          <div className="mx-auto d-flex">
-            <SocialLinks variant="bottom" />
-          </div>
-        </div>
-        <div className="text-white mt-5">
-          <CopyrightIcon fill="currentColor" /> {copyrightYear} Miles Bailey-Braendgaard
-        </div>
-      </div>
+    <footer className="contact">
+      <h2 id="contact">Get in touch</h2>
+      <p className="contact__aside hand">always happy to talk shop</p>
+      <ul className="contact__links">
+        {links.map(({ href, label, Icon }) => (
+          <li key={label}>
+            <ExternalLink className="contact__link" href={href}>
+              <Icon size={20} fill="currentColor" />
+              {label}
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+      <p className="contact__copyright">© {copyrightYear} Miles Bailey-Braendgaard</p>
     </footer>
   );
 }
