@@ -68,7 +68,8 @@
 }
 
 .route-map--mobile .route-map__plane {
-  scale: 1.45;
+  /* `transform`, not `scale`: the scale property applies before offset-path and would move the arrow off the route. */
+  transform: scale(1.45);
 }
 
 .route-map--mobile .route-map__country {
