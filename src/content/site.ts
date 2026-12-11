@@ -30,7 +30,7 @@ export interface Stop {
 export const stops: Stop[] = [
   {
     place: "Poole, UK",
-    text: "From Poole, with Danish and Jamaican roots. A true reggae viking.",
+    text: "From Poole, with Danish and Jamaican roots. A lifetime Bournemouth supporter.",
   },
   {
     place: "Northern Jutland, Denmark",
