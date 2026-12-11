@@ -1,0 +1,42 @@
+.skills__intro {
+  font-size: 1.3rem;
+}
+
+.skills__list {
+  list-style: none;
+}
+
+.wolf-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: solid 1px black;
+  /* A canvas is 150px tall by default; reserving that (plus the border) stops
+     the page jumping when the 3D scene finishes loading on small screens. */
+  min-height: 152px;
+}
+
+.skillsText {
+  font-size: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .skillsText {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .skillsText {
+    font-size: 1.2rem;
+    text-align: center;
+    margin: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .skillsText {
+    font-size: 1rem;
+  }
+}
